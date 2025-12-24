@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #74ebd5, #9face6);
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #6a5acd;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .temp {
+            font-size: 30px;
+            color: #ff5722;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🌤️ Weather App</h2>
+    <input type="text" id="city" placeholder="Enter city name">
+    <button onclick="getWeather()">Check</button>
+    <div id="result"></div>
+</div>
+
+<script>
+function getWeather() {
+    const city = city.value;
+    const apiKey = "YOUR_API_KEY";
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
+    .then(res => res.json())
+    .then(data => {
+        result.innerHTML = `
+        <div class="temp">${data.main.temp}°C</div>
+        <div>${data.weather[0].description}</div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
